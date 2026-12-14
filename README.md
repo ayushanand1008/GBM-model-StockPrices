@@ -116,10 +116,10 @@ $$
 The parameter pair maximizing the log-likelihood is selected:
 
 $$
-(\mu_{\mathrm{MAP}},\sigma_{\mathrm{MAP}})
+(\mu_{\mathrm{MAP}}, \sigma_{\mathrm{MAP}})
 =
-\underset{\mu,\sigma}{\arg\max}\;
-\log L(\mu,\sigma\mid r)
+\underset{\mu,\sigma}{\arg\max}
+\log L(\mu,\sigma \mid r)
 $$
 
 **Implementation note:** The current implementation sets the log-posterior equal to the log-likelihood, effectively assuming a uniform prior over the searched parameter grid. Thus, the numerical optimization is equivalent to a grid-based maximum-likelihood estimate within the specified parameter ranges.
