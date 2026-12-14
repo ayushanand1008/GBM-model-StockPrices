@@ -12,34 +12,34 @@ The primary objective is to estimate the drift and volatility parameters of the 
 
 Geometric Brownian Motion is a continuous-time stochastic process commonly used to model asset prices. It is governed by the stochastic differential equation:
 
-\[
+$$
 dS_t = \mu S_t\,dt + \sigma S_t\,dW_t
-\]
+$$
 
 where:
 
-- \(S_t\) is the stock price at time \(t\).
-- \(\mu\) is the annualized drift coefficient.
-- \(\sigma\) is the annualized volatility.
-- \(W_t\) is a standard Wiener process.
+- $S_t$ is the stock price at time $t$.
+- $\mu$ is the annualized drift coefficient.
+- $\sigma$ is the annualized volatility.
+- $W_t$ is a standard Wiener process.
 
 The corresponding discrete-time evolution is:
 
-\[
+$$
 S_{t+\Delta t} =
 S_t \exp\left[
 \left(\mu-\frac{\sigma^2}{2}\right)\Delta t
 +\sigma\sqrt{\Delta t}\,Z_t
 \right]
-\]
+$$
 
-where \(Z_t\sim\mathcal{N}(0,1)\).
+where $Z_t \sim \mathcal{N}(0,1)$.
 
 The project uses daily observations with:
 
-\[
+$$
 \Delta t = \frac{1}{252}
-\]
+$$
 
 assuming approximately 252 trading days per year.
 
@@ -64,9 +64,9 @@ The historical price series are plotted to examine their evolution over the obse
 
 Daily logarithmic returns are calculated using:
 
-\[
+$$
 r_t = \ln\left(\frac{S_t}{S_{t-1}}\right)
-\]
+$$
 
 For each stock, the following statistical quantities are computed:
 
@@ -78,21 +78,22 @@ The empirical return distributions are also compared with Gaussian distributions
 
 ### 3. Parameter Estimation
 
-The drift (\(\mu\)) and volatility (\(\sigma\)) parameters are estimated using two approaches.
+The drift ($\mu$) and volatility ($\sigma$) parameters are estimated using two approaches.
 
 **A. Direct Statistical Estimation**
 
 Using the sample mean and variance of daily log returns:
 
-\[
-\hat{\sigma} = \sqrt{\frac{\operatorname{Var}(r_t)}{\Delta t}}
-\]
+$$
+\hat{\sigma} =
+\sqrt{\frac{\operatorname{Var}(r_t)}{\Delta t}}
+$$
 
-\[
+$$
 \hat{\mu} =
 \frac{\overline{r}}{\Delta t}
 +\frac{\hat{\sigma}^2}{2}
-\]
+$$
 
 This provides direct estimates of the annualized GBM parameters.
 
@@ -100,27 +101,26 @@ This provides direct estimates of the annualized GBM parameters.
 
 A two-dimensional parameter grid is constructed over the ranges:
 
-- Drift: \(-0.5 \leq \mu \leq 1.0\)
-- Volatility: \(0.01 \leq \sigma \leq 0.6\)
+- Drift: $-0.5 \leq \mu \leq 1.0$
+- Volatility: $0.01 \leq \sigma \leq 0.6$
 
 For each parameter pair, the log-likelihood of the observed daily returns is evaluated under the Gaussian GBM return model:
 
-\[
-r_t \sim \mathcal{N}
-\left(
+$$
+r_t \sim \mathcal{N}\left(
 \left(\mu-\frac{\sigma^2}{2}\right)\Delta t,
 \sigma^2\Delta t
 \right)
-\]
+$$
 
 The parameter pair maximizing the log-likelihood is selected:
 
-\[
+$$
 (\mu_{\mathrm{MAP}},\sigma_{\mathrm{MAP}})
 =
 \underset{\mu,\sigma}{\arg\max}\;
 \log L(\mu,\sigma\mid r)
-\]
+$$
 
 **Implementation note:** The current implementation sets the log-posterior equal to the log-likelihood, effectively assuming a uniform prior over the searched parameter grid. Thus, the numerical optimization is equivalent to a grid-based maximum-likelihood estimate within the specified parameter ranges.
 
@@ -130,13 +130,13 @@ Using the directly estimated drift and volatility parameters, 50 independent syn
 
 Each trajectory evolves according to:
 
-\[
+$$
 S_{t+\Delta t} =
 S_t\exp\left[
 \left(\hat{\mu}-\frac{\hat{\sigma}^2}{2}\right)\Delta t
 +\hat{\sigma}\sqrt{\Delta t}\,Z_t
 \right]
-\]
+$$
 
 The simulated trajectories are plotted alongside the actual historical stock prices to visually assess how well the GBM model captures observed price dynamics.
 
@@ -146,8 +146,8 @@ The direct statistical estimates are compared against the grid-based MAP estimat
 
 Separate comparison plots are generated for:
 
-- Annualized drift (\(\mu\))
-- Annualized volatility (\(\sigma\))
+- Annualized drift ($\mu$)
+- Annualized volatility ($\sigma$)
 
 This allows us to examine the consistency between the two estimation approaches.
 
@@ -215,7 +215,7 @@ Running the notebook generates stock-specific plots and aggregate parameter comp
 
 This project provides a computational investigation of Geometric Brownian Motion as a stochastic model for stock price evolution.
 
-By combining historical market data, statistical parameter estimation, Gaussian distribution analysis, and Monte Carlo-style trajectory simulations, the study examines the extent to which GBM can reproduce the observed behaviour of different stocks.
+By combining historical market data, statistical parameter estimation, Gaussian distribution analysis, and stochastic trajectory simulations, the study examines the extent to which GBM can reproduce the observed behaviour of different stocks.
 
 The comparison between direct and grid-based parameter estimates also provides insight into the consistency of different estimation approaches under the GBM framework.
 
